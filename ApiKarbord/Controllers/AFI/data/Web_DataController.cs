@@ -1594,6 +1594,8 @@ namespace ApiKarbord.Controllers.AFI.data
             public string RelatedDocs { get; set; }
 
             public byte? SpecialCommTrs { get; set; }
+            public string EghdamName { get; set; }
+            public string TanzimName { get; set; }
 
         }
 
@@ -2152,6 +2154,9 @@ namespace ApiKarbord.Controllers.AFI.data
             public long? SortRjDate { get; set; }
             public byte? KhdtHasTime { get; set; }
 
+            public string CustCode { get; set; }
+
+            public int? KhdtCode { get; set; }
         }
 
 
