@@ -21,14 +21,14 @@ namespace ApiKarbord.Controllers.Unit
     public class UnitPublic
     {
 
-        public static int VerDB = 59;
+        public static int VerDB = 60;
         public static string conString = "";
 
        // public static string titleVer = "API KarbordComputer Test : Ver ";
        // public static int VerNumber = 527;
 
         public static string titleVer = "API KarbordComputer : Ver ";
-        public static int VerNumber = 1043;
+        public static int VerNumber = 1044;
 
 
         public static bool apiByFile = false;   // برای کارگزاری مفید true باشد
