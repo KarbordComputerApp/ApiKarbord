@@ -916,6 +916,8 @@ namespace ApiKarbord.Controllers.AFI.data
 
             public string param2 { get; set; }
 
+            public string machineId { get; set; }
+            
         }
 
 
@@ -964,13 +966,23 @@ namespace ApiKarbord.Controllers.AFI.data
             var dataAccount = UnitDatabase.ReadUserPassHeader(this.Request.Headers);
             var DBase = UnitDatabase.dataDB.Where(p => p.UserName.ToUpper() == dataAccount[0].ToUpper() && p.Password == dataAccount[1]).Single();
             string res = UnitDatabase.TestAcount(DBase, dataAccount[3], "Config", "00", UnitPublic.access_View);
+
+/*
+            SignalHub.SignalMessage(dataAccount[0], dataAccount[1],
+                new
+                {
+                    MachineId = LoginObject.machineId,
+                    ModeNoti = "LoginUser",
+                    UserName = LoginObject.userName,
+                    TimeSend = DateTime.Now.ToString("HH:mm")
+                });
+                */
             if (res == "")
             {
                 return Ok(DBase.DB.Database.SqlQuery<LoginData>(sql));
             }
             else
                 return Ok(res);
-
             //string conStr = UnitDatabase.CreateConnectionString(dataAccount[0], dataAccount[1], dataAccount[2], dataAccount[3], "Config", "", "00", 0, UnitPublic.access_View, UnitPublic.act_View, 0);
         }
 
@@ -1106,6 +1118,8 @@ namespace ApiKarbord.Controllers.AFI.data
 
         public class LogOutObject
         {
+            public string MachineIdBrowser { get; set; }
+
             public string MachineId { get; set; }
 
             public string UserCode { get; set; }
@@ -1136,6 +1150,17 @@ namespace ApiKarbord.Controllers.AFI.data
             var dataAccount = UnitDatabase.ReadUserPassHeader(this.Request.Headers);
             var DBase = UnitDatabase.dataDB.Where(p => p.UserName.ToUpper() == dataAccount[0].ToUpper() && p.Password == dataAccount[1]).Single();
             string res = UnitDatabase.TestAcount(DBase, dataAccount[3], "Config", "00", UnitPublic.access_View);
+
+            SignalHub.SignalMessage(dataAccount[0], dataAccount[1],
+               new
+               {
+                   MachineId = LogOutObject.MachineIdBrowser,
+                   ModeNoti = "LogOutUser",
+                   UserName = LogOutObject.UserCode,
+                   ProgName = LogOutObject.ProgName,
+                   TimeSend = DateTime.Now.ToString("HH:mm")
+               });
+
             if (res == "")
             {
                 return Ok(DBase.DB.Database.SqlQuery<int>(sql).Single());

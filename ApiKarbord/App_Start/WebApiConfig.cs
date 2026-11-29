@@ -17,8 +17,8 @@ namespace ApiKarbord
         public static void Register(HttpConfiguration config)
         {
             // Web API configuration and services
-            var cors = new EnableCorsAttribute("*", "*", "*");
-            config.EnableCors(cors);
+            //var cors = new EnableCorsAttribute("*", "*", "*");
+            //config.EnableCors(cors);
 
             var constraints = new { httpMethod = new HttpMethodConstraint(HttpMethod.Options) };
             config.Routes.IgnoreRoute("OPTIONS", "*pathInfo", constraints);
